@@ -19,18 +19,16 @@ import kotlinx.coroutines.launch
 class NotesViewModel(
     private val repository: NoteRepository
 ) : ViewModel() {
-
-
     val uiState: StateFlow<NotesUiState> = repository.notes.map { notes ->
-            NotesUiState(
-                content = if (notes.isEmpty()) NotesContent.Empty
-                else NotesContent.Success(notes)
-            )
-        }.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = NotesUiState()
+        NotesUiState(
+            content = if (notes.isEmpty()) NotesContent.Empty
+            else NotesContent.Success(notes)
         )
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5000),
+        initialValue = NotesUiState()
+    )
 
     private val _input = MutableStateFlow(NoteInput())
     val input: StateFlow<NoteInput> = _input.asStateFlow()
@@ -60,6 +58,11 @@ class NotesViewModel(
             )
 
             NotesEvent.CancelEdit -> _input.value = NoteInput()
+
+            NotesEvent.DeleteAll -> {
+                _input.value = NoteInput()
+                deleteNotes()
+            }
         }
     }
 
@@ -76,6 +79,12 @@ class NotesViewModel(
                 repository.updateNote(id, current.title, current.content)
             }
             _input.update { NoteInput() }
+        }
+    }
+
+    private fun deleteNotes() {
+        viewModelScope.launch {
+            repository.deleteAllNotes()
         }
     }
 

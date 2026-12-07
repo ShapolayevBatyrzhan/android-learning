@@ -15,6 +15,10 @@ class NoteRepository(private val noteDao: NoteDao) {
         )
     }
 
+    suspend fun deleteAllNotes() {
+        noteDao.deleteAll()
+    }
+
     suspend fun deleteNote(note: NoteEntity) {
         noteDao.delete(note)
     }

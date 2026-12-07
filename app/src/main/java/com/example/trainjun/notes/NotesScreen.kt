@@ -57,7 +57,7 @@ fun NotesListContent(
         TextField(
             value = input.title,
             onValueChange = { text -> onEvent(NotesEvent.TitleChanged(text)) },
-            label = { Text("Введиие название заметки") },
+            label = { Text("Введите название заметки") },
             modifier = Modifier.fillMaxWidth()
         )
         TextField(
@@ -73,12 +73,17 @@ fun NotesListContent(
             ) {
                 Text(if (input.editingId != null) "Сохранить" else "Добавить")
             }
-            if(input.editingId != null) {
+            if (input.editingId != null) {
                 OutlinedButton(
                     onClick = { onEvent(NotesEvent.CancelEdit) }
                 ) {
                     Text("Отменить")
                 }
+            }
+            Button(
+                onClick = { onEvent(NotesEvent.DeleteAll) }
+            ) {
+                Text("Удалить все")
             }
         }
 
@@ -107,8 +112,7 @@ fun NotesListContent(
                         ) {
                             Row(
                                 modifier = Modifier
-                                    .padding(16.dp)
-                                    .padding(8.dp),
+                                    .padding(16.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Column(

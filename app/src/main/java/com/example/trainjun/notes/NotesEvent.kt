@@ -7,5 +7,7 @@ sealed interface NotesEvent {
     data object CancelEdit : NotesEvent
     data class DeleteNote(val note: NoteEntity) : NotesEvent
     data class EditNote(val note: NoteEntity) : NotesEvent
+
+    data object DeleteAll : NotesEvent
 }
 

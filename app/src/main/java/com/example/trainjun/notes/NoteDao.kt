@@ -16,6 +16,9 @@ interface NoteDao {
     @Query("SELECT * FROM notes WHERE id = :id")
     suspend fun getById(id: Int): NoteEntity?
 
+    @Query("DELETE FROM notes")
+    suspend fun deleteAll()
+
     @Insert
     suspend fun insert(note: NoteEntity)
 
