@@ -10,11 +10,12 @@ import java.io.IOException
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.milliseconds
 
-class MovieRepository {
+class MovieRepository(private val api: TvMazeApi) {
     private val _movies = MutableStateFlow<List<Movie>?>(null)
     val movies: StateFlow<List<Movie>?> = _movies.asStateFlow()
 
     private suspend fun fetchMovies(): List<Movie> {
+        Log.d("MovieRepo", "С сервера пришло: ${api.getPage(4).size}")
         Log.d("MovieVM", "Loading started")
         delay(2000.milliseconds)
 
@@ -37,10 +38,9 @@ class MovieRepository {
         _movies.value = result
     }
 
-    @SuppressLint("SuspiciousIndentation")
     suspend fun loadMovies() {
         if (_movies.value != null) return
-            refreshMovies()
+        refreshMovies()
     }
 
 }

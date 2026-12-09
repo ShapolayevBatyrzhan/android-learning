@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.trainjun.navigation.AppNavigation
 import com.example.trainjun.notes.NotesScreen
 import com.example.trainjun.notes.NotesViewModel
+import com.example.trainjun.quote.QuoteScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,7 +21,7 @@ class MainActivity : ComponentActivity() {
             //TimerScreen()
             //TaskScreen()
             //NotesScreen()
-
+            //QuoteScreen()
         }
     }
 }

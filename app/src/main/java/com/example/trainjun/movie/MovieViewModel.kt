@@ -82,7 +82,6 @@ class MovieViewModel(
             }
         }
     }
-
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
